@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner – Summit Planner</title>
+<meta name="description" content="Pick a Washington hike, season and weather to get a gear list, cost and pack weight.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>⛰️ Summit Planner</b><nav><a href="index.html">Home</a><a href="planner.html" class="on">Planner</a></nav></header>
+<main>
+<section class="card"><div class="controls">
+<div><label for="hike">Hike</label><select id="hike"></select></div>
+<div><label for="season">Season</label><select id="season"><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option><option value="spring">Spring</option></select></div>
+<div><label for="rain">Weather</label><select id="rain"><option value="0">Dry</option><option value="1">Rain expected</option></select></div>
+<div><label for="days">Days out</label><input id="days" type="number" min="1" max="7" value="1"></div>
+</div><p class="muted" id="info"></p></section>
+<div class="stats" id="stats"></div>
+<section class="card"><h2>Pack List</h2><div class="scroll"><table><thead><tr><th>Item</th><th class="n">Weight (lb)</th><th class="n">Price</th></tr></thead><tbody id="gear"></tbody></table></div><p class="muted">Worn items are listed but not counted in pack weight. Prices are rough retail estimates.</p></section>
+<section class="card"><h2>Food &amp; Water</h2><div id="food"></div></section>
+<p class="note" id="warn"></p>
+</main>
+<footer>Dean Chow</footer>
+<script src="script.js"></script>
+</body>
+</html>
