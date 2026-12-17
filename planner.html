@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner – ChowOutdoors</title>
+<meta name="description" content="Pick a hike, season and weather to get a gear list, cost and pack weight.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="effects.js" defer></script>
+</head>
+<body>
+<div id="progress"></div>
+<header><b>⛰️ ChowOutdoors</b><nav><a href="index.html">Home</a><a href="planner.html" class="on">Planner</a></nav></header>
+<section class="banner"><h1>Plan your pack</h1><p>Choose your hike and conditions, then customize every item.</p></section>
+<main>
+<section class="card"><h2>Pick a hike</h2>
+<div id="map" role="region" aria-label="Map of Pacific Northwest hikes. Use the list below the map to choose a hike with the keyboard."></div>
+<p class="muted" id="mapsel">Click a pin to choose a hike.</p>
+<p class="muted"><button class="link" id="mapwa" type="button">Zoom to Washington</button> &middot; <button class="link" id="mapall" type="button">Show Oregon and California too</button></p>
+<details class="listpick"><summary>Prefer a list?</summary><label for="hike">Hike</label><select id="hike"></select></details>
+<p class="muted">Pins mark approximate trailhead locations; zoom in where pins overlap, and confirm the trailhead before you drive.</p></section>
+<section class="card"><div class="controls">
+<div><label for="season">Season</label><select id="season"><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option><option value="spring">Spring</option></select></div>
+<div><label for="rain">Weather</label><select id="rain"><option value="0">Dry</option><option value="1">Rain expected</option></select></div>
+<div><label for="days"># of days hiking</label><input id="days" type="number" min="1" max="14" value="1"></div>
+<div><label for="ppl"># of people</label><input id="ppl" type="number" min="1" max="12" value="1"></div>
+<div><label for="boots">Footwear</label><select id="boots"><option value="auto">Recommended</option><option value="trail">Trail shoes</option><option value="hike">Hiking boots</option><option value="winter">Winter boots</option><option value="mount">Mountaineering boots</option></select></div>
+</div><p class="muted" id="note"></p></section>
+<section class="card"><h2>Saved Plans</h2>
+<div class="plans"><input id="pn" placeholder="Name this plan (e.g. St. Helens in May)" aria-label="Plan name"><button class="btn" id="saveplan" type="button">Save plan</button></div>
+<div class="plans"><select id="plans" aria-label="Saved plans"></select><button class="btn" id="loadplan" type="button">Load</button><button class="link" id="delplan" type="button">Delete</button></div>
+<p class="muted" id="pmsg">Plans are saved in this browser on this device.</p></section>
+<div class="stats" id="stats"></div>
+<section class="card"><h2>Pack List</h2><div class="scroll"><table><thead><tr><th></th><th>Item</th><th class="n">Weight (lb)</th><th class="n">Price</th></tr></thead><tbody id="gear"></tbody></table></div><div class="add"><input id="cn" placeholder="Add your own gear" aria-label="Gear name"><input id="cw" type="number" min="0" step="0.1" placeholder="lb" aria-label="Weight in pounds"><input id="cp" type="number" min="0" placeholder="$" aria-label="Price in dollars"><button class="btn" id="add" type="button">Add</button></div>
+<p class="muted">Uncheck any item to leave it out; weight and cost update right away. Worn items are listed but not counted in pack weight. Prices are rough retail estimates. <button class="link" id="reset" type="button">Reset gear list</button></p></section>
+<section class="card"><h2>Food &amp; Water</h2><div id="food"></div>
+<div class="add addfood"><input id="fn" placeholder="Add your own food" aria-label="Food name"><input id="fq" type="number" min="0" step="1" placeholder="per day" aria-label="Amount per day"><input id="fp" type="number" min="0" step="0.25" placeholder="$ each" aria-label="Price each"><input id="fo" type="number" min="0" step="0.1" placeholder="oz each" aria-label="Weight each in ounces"><input id="fk" type="number" min="0" placeholder="kcal each" aria-label="Calories each"><button class="btn" id="addfood" type="button">Add</button></div>
+<p class="muted">Uncheck foods you don't want, change the per-day amounts or water, or add your own. Prices are rough grocery estimates. <button class="link" id="resetfood" type="button">Reset food &amp; water</button></p></section>
+<section class="card"><h2>Permits &amp; Fees</h2><div id="permits"></div>
+<p class="muted">Fees were checked against Recreation.gov and National Park Service pages in December 2026, but they change often, so confirm before you go. Uncheck any pass you already own. Costs assume one vehicle per 4 people. <button class="link" id="resetpermits" type="button">Reset permits</button></p></section>
+<p class="note" id="warn"></p>
+</main>
+<footer><b>ChowOutdoors</b>Made by Dean Chow &middot; <a href="mailto:dachow007@gmail.com">dachow007@gmail.com</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
