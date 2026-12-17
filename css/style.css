@@ -149,7 +149,7 @@ main {
   padding-bottom: 120px;
 }
 .banner {
-  --img: url(../images/hero.jpg);
+  --img: url(../images/banner.jpg);
   min-height: 200px;
 }
 .hero > *,
