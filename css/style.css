@@ -759,3 +759,21 @@ header.small {
     opacity: 1;
   }
 }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 5px;
+  width: auto;
+  object-fit: contain;
+}
+header .logo img {
+  height: 35px !important;
+  width: auto !important;
+  max-width: 60px;
+  object-fit: contain;
+  display: block;
+}
